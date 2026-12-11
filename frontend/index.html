@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Discover emerging trends, keywords, hashtags, and content opportunities with Trend Intelligence."
+    >
+
+    <title>Trend Intelligence</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- Navigation -->
+        <header class="topbar">
+
+            <a href="/" class="brand" aria-label="Trend Intelligence home">
+                <span class="brand-mark">T</span>
+
+                <span class="brand-name">
+                    Trend<span>Intelligence</span>
+                </span>
+            </a>
+
+            <button
+                class="history-toggle"
+                id="history-toggle"
+                type="button"
+            >
+                History
+            </button>
+
+        </header>
+
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+
+            <section class="hero" id="dashboard">
+
+                <div class="status-label">
+                    <span class="status-dot"></span>
+                    YOUR NEXT BIG IDEA STARTS HERE
+                </div>
+
+                <h1>
+                    Know what's trending.
+                    <span>Before everyone else.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover relevant topics, keywords, and content
+                    opportunities for your next post.
+                </p>
+
+
+                <!-- Search -->
+                <form id="trend-form" class="search-form">
+
+                    <div class="search-input-wrap">
+
+                        <svg
+                            class="search-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <circle
+                                cx="11"
+                                cy="11"
+                                r="7"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            ></circle>
+
+                            <path
+                                d="M16 16L21 21"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            ></path>
+                        </svg>
+
+                        <input
+                            type="text"
+                            id="niche-input"
+                            name="niche"
+                            placeholder="Enter a niche, e.g. mobile gaming"
+                            autocomplete="off"
+                            maxlength="150"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="clear-search"
+                            class="clear-search"
+                            aria-label="Clear search"
+                            hidden
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="analyze-button"
+                        class="primary-button"
+                    >
+                        <span id="button-label">Analyse trends</span>
+
+                        <span class="button-arrow" aria-hidden="true">
+                            &rarr;
+                        </span>
+                    </button>
+
+                </form>
+
+
+                <p
+                    id="search-error"
+                    class="error-message"
+                    role="alert"
+                    hidden
+                ></p>
+
+
+                <!-- Category shortcuts -->
+                <div class="category-section">
+
+                    <p class="section-caption">
+                        EXPLORE A CATEGORY
+                    </p>
+
+                    <div class="category-list">
+
+                        <button
+                            type="button"
+                            class="category-chip"
+                            data-niche="Gaming"
+                        >
+                            <span class="category-icon">🎮</span>
+                            Gaming
+                        </button>
+
+                        <button
+                            type="button"
+                            class="category-chip"
+                            data-niche="Technology"
+                        >
+                            <span class="category-icon">⌘</span>
+                            Technology
+                        </button>
+
+                        <button
+                            type="button"
+                            class="category-chip"
+                            data-niche="Finance"
+                        >
+                            <span class="category-icon">↗</span>
+                            Finance
+                        </button>
+
+                        <button
+                            type="button"
+                            class="category-chip"
+                            data-niche="Sports"
+                        >
+                            <span class="category-icon">◎</span>
+                            Sports
+                        </button>
+
+                        <button
+                            type="button"
+                            class="category-chip"
+                            data-niche="Entertainment"
+                        >
+                            <span class="category-icon">✦</span>
+                            Entertainment
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Reports -->
+            <section class="history-section" id="history-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-caption">
+                            YOUR WORKSPACE
+                        </p>
+
+                        <h2>Recent reports</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="clear-history"
+                        class="text-button"
+                        hidden
+                    >
+                        Clear history
+                    </button>
+
+                </div>
+
+                <div id="history-list" class="history-list">
+
+                    <div class="empty-history">
+
+                        <div class="empty-history-icon">↗</div>
+
+                        <p class="empty-title">
+                            Your next discovery starts here
+                        </p>
+
+                        <p class="empty-description">
+                            Reports you generate will appear here
+                            for easy access.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Analysis Results -->
+            <section
+                id="results-section"
+                class="results-section"
+                hidden
+            >
+
+                <div class="results-heading">
+
+                    <div>
+                        <p class="section-caption">
+                            TREND REPORT
+                        </p>
+
+                        <h2 id="results-title">Your trend report</h2>
+
+                        <p class="results-subtitle">
+                            Insights to help you plan your next post.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="new-search-button"
+                        class="secondary-button"
+                    >
+                        New search
+                    </button>
+
+                </div>
+
+
+                <div class="results-grid">
+
+                    <article class="result-card topics-card">
+
+                        <div class="card-heading">
+                            <span class="card-number">01</span>
+                            <h3>Trending topics</h3>
+                        </div>
+
+                        <div
+                            id="trending-topics"
+                            class="topic-list"
+                        ></div>
+
+                    </article>
+
+
+                    <article class="result-card titles-card">
+
+                        <div class="card-heading">
+                            <span class="card-number">02</span>
+                            <h3>SEO title suggestions</h3>
+                        </div>
+
+                        <div
+                            id="seo-titles"
+                            class="title-list"
+                        ></div>
+
+                    </article>
+
+
+                    <article class="result-card">
+
+                        <div class="card-heading">
+                            <span class="card-number">03</span>
+                            <h3>Important keywords</h3>
+                        </div>
+
+                        <div
+                            id="keywords"
+                            class="tag-list"
+                        ></div>
+
+                    </article>
+
+
+                    <article class="result-card">
+
+                        <div class="card-heading">
+                            <span class="card-number">04</span>
+                            <h3>Suggested hashtags</h3>
+                        </div>
+
+                        <div
+                            id="hashtags"
+                            class="tag-list"
+                        ></div>
+
+                    </article>
+
+
+                    <article class="result-card angles-card">
+
+                        <div class="card-heading">
+                            <span class="card-number">05</span>
+                            <h3>Content angles</h3>
+                        </div>
+
+                        <div
+                            id="content-angles"
+                            class="angle-list"
+                        ></div>
+
+                    </article>
+
+                </div>
+
+                <p
+                    id="copy-notice"
+                    class="copy-notice"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+            </section>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <span class="footer-brand">
+                TREND INTELLIGENCE
+            </span>
+
+            <span>
+                Built for creators who want to stay ahead.
+            </span>
+
+        </footer>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                                    
